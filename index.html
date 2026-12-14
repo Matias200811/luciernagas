@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enjambre de luciérnagas · Portafolio</title>
+  <meta name="claude:search" content="Experiencia animada e interactiva de portafolio personal: un enjambre de luciérnagas en un bosque nocturno que huye del cursor, se dispersa con un clic y puede formar un nombre escrito con luz. Tiene controles de energía, color de luz, formar nombre y pausa. Hecha con Canvas, animaciones CSS y JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="luna" aria-hidden="true"></div>
+
+  <canvas id="lienzo" aria-label="Enjambre de luciérnagas animado"></canvas>
+
+  <svg class="pasto" id="pasto" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+  <header class="titulo">
+    <p class="antetitulo">Portafolio</p>
+    <h1>Matías Illescas</h1>
+    <p class="lema">Diseño multimedia · luz · movimiento</p>
+  </header>
+
+  <section class="panel" aria-label="Controles">
+    <div class="fila">
+      <input id="nombre" type="text" maxlength="10" value="MATÍAS" aria-label="Palabra que forman las luciérnagas">
+      <button id="btnFormar" class="boton principal">Formar nombre</button>
+    </div>
+
+    <label class="control">
+      <span>Energía <b id="valEnergia">1.0</b></span>
+      <input id="energia" type="range" min="0.3" max="2.5" step="0.1" value="1">
+    </label>
+
+    <label class="control">
+      <span>Color de luz</span>
+      <input id="tono" type="range" min="30" max="190" step="1" value="78">
+    </label>
+
+    <button id="btnPausa" class="boton">Pausar</button>
+  </section>
+
+  <p class="ayuda">Mueve el cursor: las luciérnagas huyen de tu luz · Clic para espantarlas · Espacio = pausa</p>
+
+  <script src="script.js"></script>
+</body>
+</html>

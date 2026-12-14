@@ -1,0 +1,248 @@
+/* =========================================================
+   Enjambre de luciérnagas · estilos
+   Variables que JS modifica en vivo:
+     --energia  → velocidad del pasto y de la luna
+     --luz      → color de acento (mismo tono que las luciérnagas)
+   ========================================================= */
+
+:root {
+  --energia: 1;
+  --luz: hsl(78, 100%, 62%);
+  --noche: #060a18;
+  --bosque: #0b1a14;
+  --texto: #eef2e6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--texto);
+  /* cielo nocturno que se vuelve bosque hacia abajo */
+  background: radial-gradient(ellipse at 75% 15%, #17224a 0%, var(--noche) 55%),
+              var(--noche);
+}
+
+/* ---------- Canvas ---------- */
+#lienzo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: crosshair;
+}
+
+/* ---------- Luna · @keyframes 1 ---------- */
+.luna {
+  position: fixed;
+  top: 9vh;
+  right: 12vw;
+  width: clamp(60px, 9vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #d9d3b4 70%);
+  z-index: 1;
+  animation: brillo calc(6s / var(--energia)) ease-in-out infinite;
+}
+
+@keyframes brillo {
+  0%, 100% { box-shadow: 0 0 40px 10px rgba(255, 250, 220, .18); }
+  50%      { box-shadow: 0 0 90px 30px rgba(255, 250, 220, .32); }
+}
+
+/* ---------- Pasto · @keyframes 2 ---------- */
+.pasto {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hoja {
+  fill: var(--bosque);
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: mecer calc(4s / var(--energia)) ease-in-out infinite alternate;
+}
+
+@keyframes mecer {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(5deg); }
+}
+
+/* ---------- Onda al hacer clic · @keyframes 3 ---------- */
+.onda {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--luz);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  animation: expandir .7s ease-out forwards;
+}
+
+@keyframes expandir {
+  to { transform: scale(14); opacity: 0; }
+}
+
+/* ---------- Título ---------- */
+.titulo {
+  position: fixed;
+  top: 7vh;
+  left: 6vw;
+  z-index: 4;
+  pointer-events: none;
+  /* transform + transition: sube y se atenúa al formar el nombre */
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .8s;
+}
+
+.antetitulo {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: .02em;
+  color: var(--luz);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 6.5vw, 84px);
+  line-height: 1;
+  text-shadow: 0 0 28px var(--luz);
+}
+
+.lema {
+  margin: 8px 0 0;
+  max-width: 32ch;
+  font-size: 17px;
+  opacity: .8;
+}
+
+body.formando .titulo {
+  transform: translateY(-30px) scale(.85);
+  opacity: .25;
+}
+
+/* ---------- Panel de controles ---------- */
+.panel {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+  width: min(940px, calc(100% - 24px));
+  padding: 14px 20px;
+  background: rgba(6, 10, 24, .72);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.fila { display: flex; gap: 8px; }
+
+#nombre {
+  width: 130px;
+  padding: 10px 12px;
+  font: 600 16px "Outfit", sans-serif;
+  text-transform: uppercase;
+  color: var(--texto);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 10px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  opacity: .9;
+}
+
+.control b { color: var(--luz); }
+
+input[type="range"] {
+  width: 150px;
+  accent-color: var(--luz);
+}
+
+/* Microinteracción: transform + transition en los botones */
+.boton {
+  min-height: 44px;
+  padding: 0 18px;
+  font: 600 16px "Outfit", sans-serif;
+  color: var(--texto);
+  background: transparent;
+  border: 1.5px solid var(--luz);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.boton:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 18px var(--luz);
+}
+
+.boton:active { transform: scale(.96); }
+
+.boton.principal,
+.boton.activo {
+  background: var(--luz);
+  color: var(--noche);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--luz);
+  outline-offset: 3px;
+}
+
+.ayuda {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+  font-size: 13px;
+  opacity: .55;
+}
+
+/* ---------- Pausa: congela también las animaciones CSS ---------- */
+body.pausado .luna,
+body.pausado .hoja {
+  animation-play-state: paused;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 640px) {
+  .panel { gap: 10px 14px; padding: 12px; }
+  input[type="range"] { width: 120px; }
+  .ayuda { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luna, .hoja { animation: none; }
+}
